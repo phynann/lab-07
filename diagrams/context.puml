@@ -1,0 +1,30 @@
+@startuml context
+left to right direction
+skinparam packageStyle rectangle
+
+' ---- primary actors (left) ----
+rectangle "Primary actors" as Primary {
+  actor "Member\n(Student, Staff)" as Member
+  actor Librarian
+  actor "Visitor\n(anonymous)" as Visitor
+}
+
+rectangle "Campus Library System" as CLS {
+}
+
+' ---- supporting actors (right) ----
+rectangle "Supporting actors" as Supporting {
+  actor "University IdP" as IdP <<system>>
+  actor CampusPay <<system>>
+  actor "Mail relay" as Mail <<system>>
+  actor "Time\n(reminder trigger)" as Time <<time>>
+}
+
+Member -- CLS
+Librarian -- CLS
+Visitor -- CLS
+CLS -- IdP
+CLS -- CampusPay
+CLS -- Mail
+CLS -- Time
+@enduml
