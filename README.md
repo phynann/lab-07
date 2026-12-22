@@ -1,5 +1,14 @@
 # Campus Library System
 
+- **Author:** kriyaMustafa (`phynann`)
+- **Tool:** PlantUML (JDK 25, Smetana layout) + JUnit / Maven Wrapper
+- **How to render & verify:**
+  ```bash
+  java -jar tools/plantuml.jar -checkonly diagrams/*.puml
+  java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/*.puml
+  ./mvnw -q test -Dgroups=UC-01
+  ```
+
 ## User-goal use cases
 
 | Id | Name | Primary actor | Goal | Requirements covered |
@@ -31,3 +40,12 @@ Refactored `library-v1` into `library-v2`: extracted `UC-11 Authenticate` (`«in
 | REJECTED gen. (use case) | `Pay online` / `Pay at desk` `--|>` `Pay fine` | R5: both ways of paying share the same goal and almost all steps, differing only in step 4 (CampusPay online vs. cash recorded at the desk); not enough structural difference to warrant separate child use cases. | Model two specialized child use cases; kept instead as alternative flows / extensions `4a`/`4b` inside `UC-04` spec. |
 
 Counts in `diagrams/library-v2.puml`: **associations 16 · include 5 · extend 1 · generalization 2** (associations outnumber includes + extends: 16 > 6).
+
+## Diagram checklist (`diagrams/library-final.puml`)
+
+- [x] **1. System boundary:** Named `Campus Library System` and encloses all use cases; external systems sit outside.
+- [x] **2. Goal-level use cases:** Every use case is a user goal named `verb + object` (no UI steps or internal computations).
+- [x] **3. Actors:** External roles only (no personal names, database, or kiosk); primary actors on the left, supporting actors on the right.
+- [x] **4. Relationships:** Correct arrow directions (`base ..> included : <<include>>`, `extension ..> base : <<extend>>`, `child --|> parent`); no functional decomposition chains.
+- [x] **5. Readability:** 11 use cases in the final core diagram, clean layout, readable in ten seconds.
+- [x] **6. Identifiers & verification:** Stable `UC-nn` IDs on every use case; all `.puml` sources pass `-checkonly` and have `.png` exports.
