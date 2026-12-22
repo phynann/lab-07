@@ -5,10 +5,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-@Tag("UC-16")
+@Tag("UC-15")
+@Tag("R11")
 @Tag("R14")
-@Tag("R13")
-@DisplayName("UC-16 Lend copy to partner")
+@DisplayName("UC-15 Lend copy to partner")
 class LendCopyToPartnerTest {
 
     @Test

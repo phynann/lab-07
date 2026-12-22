@@ -5,10 +5,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-@Tag("UC-14")
+@Tag("UC-13")
 @Tag("R12")
-@Tag("R13")
-@DisplayName("UC-14 Receive partner item")
+@DisplayName("UC-13 Receive partner item")
 class ReceivePartnerItemTest {
 
     @Test

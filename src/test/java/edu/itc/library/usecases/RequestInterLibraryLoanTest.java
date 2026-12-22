@@ -5,9 +5,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-@Tag("UC-13")
+@Tag("UC-12")
+@Tag("R11")
 @Tag("R13")
-@DisplayName("UC-13 Request inter-library loan")
+@DisplayName("UC-12 Request inter-library loan")
 class RequestInterLibraryLoanTest {
 
     @Test

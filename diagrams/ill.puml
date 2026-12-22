@@ -1,4 +1,4 @@
-@startuml ill-puml
+@startuml ill
 left to right direction
 skinparam packageStyle rectangle
 skinparam nodesep 25
@@ -7,38 +7,60 @@ skinparam ranksep 90
 ' ---- primary actors (left) ----
 actor "Member\n(Student, Staff)" as Member
 actor Librarian
-actor "Partner Library\n( Consortium partner)" as Partner <<system>>
 
 rectangle "Campus Library System" {
   usecase "UC-12\nRequest inter-library loan" as UC12
   usecase "UC-13\nReceive partner item" as UC13
   usecase "UC-14\nReturn partner item" as UC14
   usecase "UC-15\nLend copy to partner" as UC15
+  usecase "UC-16\nCancel inter-library loan" as UC16
   usecase "UC-11\nAuthenticate" as UC11
+  usecase "Handle unavailable title" as UC12a
+  usecase "Handle overdue partner item" as UC14a
+
+  note right of UC12
+    extension points
+    title unavailable
+  end note
+
+  note right of UC14
+    extension points
+    partner item overdue
+  end note
 }
 
-' ---- supporting actors (right) ----
+' ---- supporting / external system actors (right) ----
+actor "Partner Library\n(via ILL Hub)" as Partner <<system>>
 actor "University IdP" as IdP <<system>>
 actor "Mail relay" as Mail <<system>>
 
+' ---- primary associations ----
 Member -- UC12
-Member -- UC11
+Member -- UC16
 Librarian -- UC13
 Librarian -- UC14
-Partner -- UC15
 
+' ---- include ----
 UC12 ..> UC11 : <<include>>
-UC12 -- IdP : request routed via IdP
-UC12 -- Mail : <<include>> notification sent on status
-UC13 -- Mail : <<include>> e-mail sent when item received
-UC14 -- Mail : <<include>> e-mail sent when item returned
-UC15 -- Mail : <<include>> confirmation e-mail sent
+UC13 ..> UC11 : <<include>>
+UC14 ..> UC11 : <<include>>
+UC16 ..> UC11 : <<include>>
 
-' Extensions for UC-12: title not available in consortium, hub unreachable
-UC12 <|-- UC12a: title not available in the consortium : UC12
-UC12 <|-- UC12b: ILL Hub unreachable : UC12
+' ---- extend ----
+UC12a ..> UC12 : <<extend>>\n[title not available in consortium]
+UC14a ..> UC14 : <<extend>>\n[partner item overdue]
 
-' Extensions for UC-15: partner item overdue
-UC15 <|-- UC15a: partner item overdue : UC15
+' ---- external system associations ----
+UC11 -- IdP
+UC12 -- Partner
+UC13 -- Partner
+UC14 -- Partner
+UC15 -- Partner
+UC16 -- Partner
+
+UC12 -- Mail
+UC13 -- Mail
+UC14 -- Mail
+UC15 -- Mail
 
 @enduml

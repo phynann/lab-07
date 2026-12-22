@@ -33,10 +33,10 @@ The repository does not contain the full R1-R14 text. The wording below is infer
 | R8  |       |       |   |   |   |   |   |   |   | x |   |   |   |   |   |   | SendDueDateRemindersTest |
 | R9  |       |       |   |   | x | x |   |   |   |   |   |   |   |   |   |   | SearchCatalogueTest, ViewAccountTest |
 | R10 | x     |       |   |   |   |   |   |   |   |   | x |   |   |   |   |   | BorrowBookTest, AuthenticateTest |
-| R11 |       |       |   |   |   |   |   |   |   |   |   | x |   |   |   |   | CheckConsortiumAvailabilityTest, RequestInterLibraryLoanTest |
-| R12 |       |       |   |   |   |   |   |   |   |   |   |   |   | x |   |   | ReceivePartnerItemTest |
-| R13 |       |       |   |   |   |   |   |   |   |   |   |   | x | x |   |   | CheckConsortiumAvailabilityTest, RequestInterLibraryLoanTest |
-| R14 |       |       |   |   |   |   |   |   |   |   |   |   |   |   | x | x |   | ReturnPartnerItemTest, LendCopyToPartnerTest |
+| R11 |       |       |   |   |   |   |   |   |   |   |   | x |   |   | x | x | RequestInterLibraryLoanTest, LendCopyToPartnerTest, CancelInterLibraryLoanTest |
+| R12 |       |       |   |   |   |   |   |   |   |   |   |   | x | x |   |   | ReceivePartnerItemTest, ReturnPartnerItemTest |
+| R13 |       |       |   |   |   |   |   |   |   |   |   | x |   |   |   |   | RequestInterLibraryLoanTest |
+| R14 |       |       |   |   |   |   |   |   |   |   |   |   |   | x(3a) | x |   | ReturnPartnerItemTest, LendCopyToPartnerTest |
 
 ## Use case to test class
 
@@ -53,11 +53,11 @@ The repository does not contain the full R1-R14 text. The wording below is infer
 | UC-09 | Waive fine | WaiveFineTest |
 | UC-10 | Send due-date reminders | SendDueDateRemindersTest |
 | UC-11 | Authenticate | AuthenticateTest |
-| UC-12 | Check consortium catalogue availability | CheckConsortiumAvailabilityTest |
-| UC-13 | Request inter-library loan | RequestInterLibraryLoanTest |
-| UC-14 | Receive partner item | ReceivePartnerItemTest |
-| UC-15 | Return partner item | ReturnPartnerItemTest |
-| UC-16 | Lend copy to partner | LendCopyToPartnerTest |
+| UC-12 | Request inter-library loan | RequestInterLibraryLoanTest |
+| UC-13 | Receive partner item | ReceivePartnerItemTest |
+| UC-14 | Return partner item | ReturnPartnerItemTest |
+| UC-15 | Lend copy to partner | LendCopyToPartnerTest |
+| UC-16 | Cancel inter-library loan | CancelInterLibraryLoanTest |
 
 ## Scenario methods
 
@@ -65,11 +65,11 @@ The repository does not contain the full R1-R14 text. The wording below is infer
 - **ReturnBookTest:** mainSuccessScenario, ext2aLoanNotFound, ext5aBookOverdue, ext6aReservationWaiting
 - **PayFineTest:** mainSuccessScenario, ext2aNoOutstandingFine, ext3aPaymentServiceUnavailable, ext4aPaymentDeclined
 - **ReserveBookTest:** mainSuccessScenario, ext2aMemberNotAuthenticated, ext3aTitleNotAvailableInConsortium, ext4aReservationCancelled
-- **CheckConsortiumAvailabilityTest:** mainSuccessScenario, ext3aTitleNotAvailable, ext5aHubUnreachable
 - **RequestInterLibraryLoanTest:** mainSuccessScenario, ext3aTitleNotAvailable, ext5aHubUnreachable
 - **ReceivePartnerItemTest:** mainSuccessScenario, ext2aItemDamaged, ext3aWrongItemReturned
 - **ReturnPartnerItemTest:** mainSuccessScenario, ext2aItemNotFound, ext3aOverduePartnerItem
 - **LendCopyToPartnerTest:** mainSuccessScenario, ext2aNoAvailableCopy, ext3aPartnerUnreachable
+- **CancelInterLibraryLoanTest:** mainSuccessScenario, ext2aAlreadyShipped, ext4aHubUnreachable
 
 ## Findings
 
@@ -84,4 +84,4 @@ The repository does not contain the full R1-R14 text. The wording below is infer
 | UC -> test | Every use case has a planned test class | No change |
 | UC -> test | UC-10 depends on the current date | Inject a fixed java.time.Clock in SendDueDateRemindersTest |
 | UC -> test | UC-04 and UC-11 depend on external systems | Use test doubles for CampusPay and the University IdP |
-| UC -> test | New ILL use cases UC-12..UC-16 depend on ILL Hub external system | Use test doubles/mocks for ILL Hub in CheckConsortiumAvailabilityTest, RequestInterLibraryLoanTest, ReceivePartnerItemTest, ReturnPartnerItemTest, LendCopyToPartnerTest |
+| UC -> test | New ILL use cases UC-12..UC-16 depend on ILL Hub external system | Use test doubles/mocks for ILL Hub in RequestInterLibraryLoanTest, ReceivePartnerItemTest, ReturnPartnerItemTest, LendCopyToPartnerTest, CancelInterLibraryLoanTest |

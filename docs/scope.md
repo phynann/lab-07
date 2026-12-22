@@ -9,15 +9,16 @@ The university joins a regional consortium of library partners. The ILL subsyste
 
 Business goals: increase resource availability without purchasing every title, strengthen regional partnerships, and improve member satisfaction through broader access.
 
-### Actors (6)
+### Actors (7)
 | Id | Actor | Kind | Primary / Supporting | Goals | From |
 |----|-------|------|----------------------|-------|------|
-| A1 | Member (Student, Staff) | person | primary | Borrow, return, reserve, request ILL, view account | R1-R5, R9-R10, R11-R14 |
-| A2 | Librarian | person | primary | Manage catalogue, receive/return partner items, waive fines | R6-R7, R11-R13 |
+| A1 | Member (Student, Staff) | person | primary | Borrow, return, reserve, request/cancel ILL, view account | R1-R5, R9-R11, R13 |
+| A2 | Librarian | person | primary | Manage catalogue, receive/return partner items, extend loans, waive fines | R6-R7, R12, R14 |
 | A3 | Visitor (anonymous) | person | primary | Search public catalogue | R9 |
-| A4 | University IdP | system | supporting | Authenticate university members | R10, R11 |
-| A5 | CampusPay | system | supporting | Process fine payments | R5, R14 |
-| A6 | ILL Hub | system | supporting | Exchange inter-library loan requests between partners | R11-R14 |
+| A4 | Partner library (via ILL Hub) | system | primary (UC-15) / supporting (UC-12..14, UC-16) | Request campus copies and fulfill/receive consortium ILL loans | R11-R14 |
+| A5 | University IdP | system | supporting | Authenticate university members | R10, R11 |
+| A6 | CampusPay | system | supporting | Process fine payments | R5, R14 |
+| A7 | Mail relay | system | supporting | Deliver notification e-mails | R8, R11-R14 |
 
 ### In-Scope Use Cases (16)
 | ID | Name | Primary Actor | One-line Goal | Priority |
@@ -40,15 +41,15 @@ Business goals: increase resource availability without purchasing every title, s
 | UC-16 | Cancel inter-library loan | Member | Cancel an active ILL request before it is fulfilled | Could |
 
 ### Out-of-Scope (7 items with reasons)
-| ID | Reason |
-|----|--------|
-| UC-17 (hypothetical) | Acquiring new titles for the consortium collection — owned by procurement, not ILL operations |
-| Direct member-to-member borrowing without ILL Hub mediation — requires consortium policy not yet modelled |
-| Rush/ expedited shipping fees — financial handling beyond the ILL Hub API contract |
-| Digital/ebook loan across consortium partners — governed by separate DRM and licensing agreements |
-- Library facility bookings or study room reservations — unrelated to loan exchange |
-- Compensation for damaged partner items — handled by separate administrative process |
-- Real-time inventory visibility across all consortium partners — each campus maintains independent catalogue |
+| Item | Reason |
+|---|---|
+| Consortium title acquisition | Acquiring new titles for the consortium collection is owned by procurement, not ILL operations |
+| Direct member-to-member borrowing | Borrowing without ILL Hub mediation requires consortium policy not yet modelled |
+| Rush / expedited shipping fees | Financial handling beyond the ILL Hub API contract |
+| Digital / e-book consortium loans | Governed by separate DRM and licensing agreements |
+| Facility or study room bookings | Unrelated to catalogue or inter-library loan exchange |
+| Damaged partner item compensation | Handled by a separate administrative and financial process |
+| Real-time consortium inventory sync | Each campus maintains an independent catalogue queried via ILL Hub on demand |
 
 ### Assumptions and Dependencies
 - **IdP**: University Identity Provider is available and can authenticate members for all authenticated use cases (UC-01, UC-04, UC-12, UC-11). Failure to authenticate blocks loan requests and fine payments.
@@ -64,4 +65,4 @@ Business goals: increase resource availability without purchasing every title, s
 | OQ-4 | Does the "Cancel inter-library loan" (UC-16) use case apply only before item shipment, or also after receipt but before the standard loan period ends? | ILL operations team |
 
 ---
-*16 use cases (UC-01..UC-16), 6 actors, 7 out-of-scope items, 4 open questions with owners.*
+*16 use cases (UC-01..UC-16), 7 actors, 7 out-of-scope items, 4 open questions with owners.*
