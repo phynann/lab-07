@@ -1,0 +1,44 @@
+@startuml ill-puml
+left to right direction
+skinparam packageStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 90
+
+' ---- primary actors (left) ----
+actor "Member\n(Student, Staff)" as Member
+actor Librarian
+actor "Partner Library\n( Consortium partner)" as Partner <<system>>
+
+rectangle "Campus Library System" {
+  usecase "UC-12\nRequest inter-library loan" as UC12
+  usecase "UC-13\nReceive partner item" as UC13
+  usecase "UC-14\nReturn partner item" as UC14
+  usecase "UC-15\nLend copy to partner" as UC15
+  usecase "UC-11\nAuthenticate" as UC11
+}
+
+' ---- supporting actors (right) ----
+actor "University IdP" as IdP <<system>>
+actor "Mail relay" as Mail <<system>>
+
+Member -- UC12
+Member -- UC11
+Librarian -- UC13
+Librarian -- UC14
+Partner -- UC15
+
+UC12 ..> UC11 : <<include>>
+UC12 -- IdP : request routed via IdP
+UC12 -- Mail : <<include>> notification sent on status
+UC13 -- Mail : <<include>> e-mail sent when item received
+UC14 -- Mail : <<include>> e-mail sent when item returned
+UC15 -- Mail : <<include>> confirmation e-mail sent
+
+' Extensions for UC-12: title not available in consortium, hub unreachable
+UC12 <|-- UC12a: title not available in the consortium : UC12
+UC12 <|-- UC12b: ILL Hub unreachable : UC12
+
+' Extensions for UC-15: partner item overdue
+UC15 <|-- UC15a: partner item overdue : UC15
+
+@enduml
